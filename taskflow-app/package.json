@@ -1,0 +1,53 @@
+{
+  "name": "taskflow",
+  "version": "1.0.0",
+  "description": "TaskFlow — Beautiful Task Manager by Vishal Kamble",
+  "main": "electron/main.js",
+  "author": "Vishal Kamble",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "live-server --port=3000 --open=index.html",
+    "build:win": "electron-builder --win",
+    "build:android": "npx cap sync android && npx cap open android",
+    "cap:init": "npx cap add android && npx cap add ios",
+    "cap:sync": "npx cap sync"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0",
+    "live-server": "^1.2.2"
+  },
+  "dependencies": {
+    "@capacitor/android": "^5.0.0",
+    "@capacitor/core": "^5.0.0"
+  },
+  "build": {
+    "appId": "com.vishal.taskflow",
+    "productName": "TaskFlow",
+    "copyright": "Vishal Kamble",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "win": {
+      "target": ["nsis", "portable"],
+      "icon": "icons/logo.svg"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "icons/logo.svg",
+      "installerHeaderIcon": "icons/logo.svg",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "icons/logo.svg"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "icons/logo.svg"
+    }
+  }
+}
